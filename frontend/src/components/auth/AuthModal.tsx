@@ -1,8 +1,9 @@
 import styles from './AuthModal.module.css'
 import {useState} from 'react'
 import {getCookie} from '../../utils/cookies.ts'
+
 export default function AuthModal({onClose}: {onClose: () => void}) {
-    const [authMethod, setAuthMethod] = useState('login')
+    const [isLogin, setIsLogin] = useState(true)
     async function loginUser(e: React.SubmitEvent){
         e.preventDefault()
         const formData = new FormData(e.target)
@@ -40,65 +41,29 @@ export default function AuthModal({onClose}: {onClose: () => void}) {
             onClose()
         }
     }
+         return (
+            <div className={styles.container}>
+                <div className={styles.header}>
+                    <h1 className={styles.authTitle}>{isLogin? 'Log in': 'Sign Up'}</h1>
+                    <div className={styles.authMethodSelector}>
+                        {isLogin &&
+                            (<div>Don't have an account?<button onClick={()=>setIsLogin(false)}>Sign Up!</button></div>)}
+                        {!isLogin &&
+                            <div>Already have an account?<button onClick={()=>setIsLogin(true)}>Log in!</button></div>}
 
-    if (authMethod === 'login') {
-        return (
-            <div className={styles.container}>
-                <div className={styles.header}>
-                    <h1>Log in</h1>
-                    <div className={styles.authMethodSelector}>
-                        <p>Don't have an account?</p>
-                        <button onClick={()=>setAuthMethod('signup')}>Sign Up!</button>
-                    </div>
                 </div>
-                <div className={styles.body}>
-                    <form className={styles.authForm} onSubmit={loginUser}>
-                        <label htmlFor="name">
-                            Name
-                            <input name={'name'} type={'text'} placeholder={'name'}></input>
-                        </label>
-                        <label htmlFor="email">
-                            Email
-                            <input name={'email'} type={'email'} placeholder={'email'}></input>
-                        </label>
-                        <label htmlFor="password">
-                            Password
-                            <input name={'password'} type={'password'} placeholder={'password'}></input>
-                        </label>
+                    <form className={styles.authForm} onSubmit={isLogin ? loginUser : registerUser}>
+                        <div className={styles.authInfo}>
+                            <label htmlFor="email">Email</label>
+                            <input name={'email'} type={'email'} ></input>
+                        </div>
+                        <div className={styles.authInfo}>
+                            <label htmlFor="password">Password</label>
+                            <input name={'password'} type={'password'}></input>
+                        </div>
                         <input type={'submit'} value={'Submit'} ></input>
                     </form>
-                </div>
+            </div>
             </div>
         )
-    }
-    else if (authMethod === 'signup') {
-        return (
-            <div className={styles.container}>
-                <div className={styles.header}>
-                    <h1>Sign Up</h1>
-                    <div className={styles.authMethodSelector}>
-                        <p>Already have an Account?</p>
-                        <button onClick={()=>setAuthMethod('login')}>Sign Up!</button>
-                    </div>
-                </div>
-                <div className={styles.body}>
-                    <form className={styles.authForm} onSubmit={registerUser}>
-                        <label htmlFor="name">
-                            Name
-                            <input name={'name'} type={'text'} placeholder={'name'}></input>
-                        </label>
-                        <label htmlFor="email">
-                            Email
-                            <input name={'email'} type={'email'} placeholder={'email'}></input>
-                        </label>
-                        <label htmlFor="password">
-                            Password
-                            <input name={'password'} type={'password'} placeholder={'password'}></input>
-                        </label>
-                        <input type={'submit'} value={'Submit'} ></input>
-                    </form>
-                </div>
-            </div>
-        )
-    }
 }

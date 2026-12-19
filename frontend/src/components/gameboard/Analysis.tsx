@@ -32,7 +32,7 @@ export default function Analysis({onPositionSelection, openingPositions}){
             </div>
             {setAnalysisBody()}
             <div className={styles.footer}>
-                <button className={styles.footerItem}>
+                <button className={styles.footerItem} >
                     <img className={styles.footerImage} src={save} alt={'Save button'}/>
                     Save
                 </button>
