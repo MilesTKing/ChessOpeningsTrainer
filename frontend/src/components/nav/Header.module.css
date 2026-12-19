@@ -18,5 +18,9 @@
 .navButton{
     padding: 1rem;
     border-radius: 10%;
-    background-color: #3a6aa8ff;
+    background-color: var(--palette_dark_blue);
+}
+.navButton{
+    font-weight: bold;
+    font-size: 1.2rem;
 }

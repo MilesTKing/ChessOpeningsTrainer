@@ -9,7 +9,7 @@ function Header(){
             <Link to='/' className={styles.headerItem}><h1>Chess Openings Trainer</h1></Link>
             <Link to="/training" className={styles.headerItem}><h2>Training</h2></Link>
             <Link to="/openings" className={styles.headerItem}><h2>Openings</h2></Link>
-            <button className={[styles.headerItem, styles.navButton].join(' ')} onClick={()=>setAuthModalOpen(true)}>Log in</button>
+            <button className={[styles.headerItem, styles.navButton].join(' ')} onClick={()=>setAuthModalOpen(true)}>Login</button>
             {authModalOpen && (
                 <AuthModal onClose={() => setAuthModalOpen(false)} />
             )}
