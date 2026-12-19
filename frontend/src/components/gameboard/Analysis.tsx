@@ -1,6 +1,8 @@
 import {useState} from 'react'
 import styles from './Analysis.module.css'
 import NodeGraph from './NodeGraph.tsx'
+import save from '../../assets/save.png'
+
 export default function Analysis({onPositionSelection, openingPositions}){
     const [analysisDisplay, setAnalysisDisplay] = useState('nodes')
 
@@ -29,6 +31,12 @@ export default function Analysis({onPositionSelection, openingPositions}){
                 <button className={styles.navBarItem} onClick={()=>handleNavBarSelection('settings')}>Settings</button>
             </div>
             {setAnalysisBody()}
+            <div className={styles.footer}>
+                <button className={styles.footerItem}>
+                    <img className={styles.footerImage} src={save} alt={'Save button'}/>
+                    Save
+                </button>
+            </div>
         </div>
     )
 }

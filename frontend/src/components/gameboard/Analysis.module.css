@@ -6,7 +6,7 @@
     background-color: var(--palette_dark_blue);
 }
 .title{
-    flex: auto;
+    flex: 0 1 auto;
     text-align: center;
 }
 .navBar{
@@ -30,4 +30,24 @@
     composes: palette from '../../styles/base.css';
     flex: 2 1 70vh;
     background-color: var(--palette_blue_gray);
+}
+.footer{
+    background-color: var(--palette_dark_blue);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0 1rem 0 1rem;
+    flex: initial
+}
+.footerItem{
+    display:flex;
+    align-content: end;
+    flex: 0 1 auto;
+    background-color: var(--palette_dark_blue);
+    border: none;
+    font-size: 2rem
+}
+.footerImage{
+    flex: 0 1 auto;
+    max-height: 2rem;
 }
