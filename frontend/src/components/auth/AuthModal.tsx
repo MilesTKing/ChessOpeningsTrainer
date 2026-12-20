@@ -21,9 +21,7 @@ export default function AuthModal({onClose}: { onClose: () => void }) {
         if (response.ok) {
             onClose()
         }
-
     }
-
     async function registerUser(e: React.SubmitEvent) {
         e.preventDefault()
         const formData = new FormData(e.target)
@@ -39,7 +37,6 @@ export default function AuthModal({onClose}: { onClose: () => void }) {
             credentials: 'include'
         })
         if (response.ok) {
-
             onClose()
         }
     }
