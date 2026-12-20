@@ -17,7 +17,10 @@ type PositionNode = Node<{
     label: string, nextPositions: NextPositions
 }>
 
-export default function NodeGraph({openingPositions, onNodeSelection}: {openingPositions: PathNode[], onNodeSelection: PositionSelectionHandler}) {
+export default function NodeGraph({openingPositions, onNodeSelection}: {
+    openingPositions: PathNode[],
+    onNodeSelection: PositionSelectionHandler
+}) {
     const [nodes, setNodes] = useState<PositionNode[]>(generatePositionNodes(openingPositions));
     const [edges, setEdges] = useState(generateEdges(nodes));
     const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance<PositionNode, Edge> | null>(null);
@@ -28,22 +31,25 @@ export default function NodeGraph({openingPositions, onNodeSelection}: {openingP
             applyNodeChanges(changes, nodesSnapshot)
         )
         for (const change of changes) {
-            if (change.type === 'select' && change.selected) {
-                onNodeSelection(+change.id);
-
-                const node = reactFlowInstance?.getNode(change.id);
-                if (node) {
-                    const width = node.measured?.width ?? node.width ?? 150;
-                    const height = node.measured?.height ?? node.height ?? 40;
-
-                    reactFlowInstance?.setCenter(
-                        node.position.x + width / 2,
-                        node.position.y + height / 2,
-                        {zoom: 1, duration: 500}
-                    );
-                }
+            if (change.type != 'select' || !change.selected) {
+                continue
             }
+            onNodeSelection(+change.id);
+            const node = reactFlowInstance?.getNode(change.id);
+            if (!node) {
+                continue
+            }
+            const width = node.measured?.width ?? node.width ?? 150;
+            const height = node.measured?.height ?? node.height ?? 40;
+
+            reactFlowInstance?.setCenter(
+                node.position.x + width / 2,
+                node.position.y + height / 2,
+                {zoom: 1, duration: 500}
+            );
+
         }
+
     }
 
     function onEdgesChange(changes: EdgeChange[]) {
@@ -91,11 +97,11 @@ export default function NodeGraph({openingPositions, onNodeSelection}: {openingP
             requestAnimationFrame(() => {
                 const node = reactFlowInstance.getNode(addedNode.id);
 
-                if (!node) return;
-
+                if (!node) {
+                    return
+                }
                 const width = node.measured?.width ?? node.width ?? 150;
                 const height = node.measured?.height ?? node.height ?? 40;
-
                 reactFlowInstance.setCenter(
                     node.position.x + width / 2,
                     node.position.y + height / 2,
@@ -109,7 +115,7 @@ export default function NodeGraph({openingPositions, onNodeSelection}: {openingP
         const nodeList = []
         let yaxis = 0;
         for (const openingPosition of openingPositions) {
-            if (!openingPosition.san){      //Starting position will have neither a san nor a graph node.
+            if (!openingPosition.san) {      //Starting position will have neither a san nor a graph node.
                 continue
             }
             yaxis += 80
@@ -126,7 +132,6 @@ export default function NodeGraph({openingPositions, onNodeSelection}: {openingP
         const edgeList = []
         let edgeIdCounter = 0
         for (const node of nodes) {
-
             for (const position of node.data.nextPositions.values()) {
                 edgeIdCounter++
                 edgeList.push({
@@ -148,7 +153,9 @@ export default function NodeGraph({openingPositions, onNodeSelection}: {openingP
     }
 
     return (
-        <ReactFlow<PositionNode, Edge> nodes={nodes} edges={edges} onEdgesChange={onEdgesChange} onNodesChange={onNodesChange} onInit={(instance) => setReactFlowInstance(instance)}>
+        <ReactFlow<PositionNode, Edge> nodes={nodes} edges={edges} onEdgesChange={onEdgesChange}
+                                       onNodesChange={onNodesChange}
+                                       onInit={(instance) => setReactFlowInstance(instance)}>
             <Background/>
             <Controls/>
         </ReactFlow>
