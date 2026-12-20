@@ -1,5 +1,4 @@
 .analysis{
-    composes: palette from '../../styles/base.css';
     display: flex;
     flex-direction: column;
     flex: auto;

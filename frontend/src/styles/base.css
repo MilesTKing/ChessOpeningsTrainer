@@ -1,10 +1,25 @@
-.palette{
+:root {
     --palette_blue: #3a6aa8ff;
     --palette_dark_blue: #1E3352;
     --palette_blue_gray: #8C99A8;
-    --palette_dark_brown: #573c24ff;
+    --palette_dark_brown: #341D00;
     --palette_light_brown: #724a23ff;
     --palette_light_green: #545f27ff;
     --palette_dark_green: #32340fff;
     --chessboard_tan: #F0D9B5;
+    --text_primary: #E8E8E8;
+    --text_secondary: black;
+    --modal_primary: tan;
+}
+
+body {
+    color: var(--text_primary);
+}
+
+button,
+input,
+select,
+textarea {
+    color: inherit;
+    font-family: inherit;
 }

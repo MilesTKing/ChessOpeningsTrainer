@@ -1,19 +1,18 @@
-.base{
-    composes: palette from '../../styles/base.css';
-}
 .header{
     display: flex;
     flex-direction: row;
     height: 8vh;
     align-items: center;
     justify-content: center;
+    background-color: var(--palette_dark_brown);
 }
 .headerItem{
     flex: auto;
     margin: 0 1rem 0 1rem;
     text-decoration: none;
-    color: black;
-
+}
+.headerItem:visited{
+    color: inherit
 }
 .navButton{
     padding: 1rem;

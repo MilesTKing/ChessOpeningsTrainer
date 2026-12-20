@@ -1,5 +1,4 @@
 .container{
-    composes: palette from '../../styles/base.css';
     position: fixed;
     top: 50%;
     left: 50%;
@@ -11,6 +10,8 @@
     min-height: 15rem;
     max-height: 20rem;
     width: 20rem;
+    border-radius: 5px;
+    overflow: hidden;
 
     .authTitle{
         margin: 0;
@@ -21,7 +22,7 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        background-color: var(--palette_dark_blue)
+        background-color: var(--palette_dark_brown)
 
     }
     .authMethodSelector{
@@ -39,12 +40,16 @@
         flex-direction: column;
         justify-content: start;
         align-items: center;
+        width: 100%;
         padding-top: 0.5rem;
+        background-color: var(--modal_primary);
     }
     .authInfo{
         display: flex;
         flex-direction: column;
         gap:0;
     }
-
+    button, input{
+        color: var(--text_secondary)
+    }
 }
