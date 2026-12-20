@@ -3,7 +3,7 @@ import styles from './Analysis.module.css'
 import NodeGraph from './NodeGraph.tsx'
 import save from '../../assets/save.png'
 
-export default function Analysis({onPositionSelection, openingPositions}){
+export default function Analysis({onPositionSelection, openingPositions}: {onPositionSelection: PositionSelectionHandler, openingPositions: PathNode[]}){
     const [analysisDisplay, setAnalysisDisplay] = useState('nodes')
 
     function handleNavBarSelection(navSelection: string){

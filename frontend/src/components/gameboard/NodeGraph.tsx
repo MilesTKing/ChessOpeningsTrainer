@@ -6,30 +6,25 @@ import {
     Controls,
     type ReactFlowInstance,
     type Node,
-    type Edge
+    type NodeChange,
+    type Edge,
+    type EdgeChange,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import {useState, useEffect, useRef} from 'react';
 
-type positionNode = {
-    id: string,
-    position: { x: number, y: number },
-    data: { label: string, nextPositions: Map<number, {}> }
-}
-
 type PositionNode = Node<{
-    label: string;
-    nextPositions: Map<number, {}>;
-}>;
+    label: string, nextPositions: NextPositions
+}>
 
-export default function NodeGraph({openingPositions, onNodeSelection}) {
-    const [nodes, setNodes] = useState(generatePositionNodes(openingPositions));
+export default function NodeGraph({openingPositions, onNodeSelection}: {openingPositions: PathNode[], onNodeSelection: PositionSelectionHandler}) {
+    const [nodes, setNodes] = useState<PositionNode[]>(generatePositionNodes(openingPositions));
     const [edges, setEdges] = useState(generateEdges(nodes));
     const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance<PositionNode, Edge> | null>(null);
     const previousPositionIds = useRef(new Set<number>());
 
-    function onNodesChange(changes) {
-        setNodes((nodesSnapshot) =>
+    function onNodesChange(changes: NodeChange<PositionNode>[]) {
+        setNodes((nodesSnapshot): PositionNode[] =>
             applyNodeChanges(changes, nodesSnapshot)
         )
         for (const change of changes) {
@@ -51,7 +46,7 @@ export default function NodeGraph({openingPositions, onNodeSelection}) {
         }
     }
 
-    function onEdgesChange(changes) {
+    function onEdgesChange(changes: EdgeChange[]) {
         setEdges((edgesSnapshot) => applyEdgeChanges(changes, edgesSnapshot))
     }
 
@@ -69,11 +64,11 @@ export default function NodeGraph({openingPositions, onNodeSelection}) {
         }
         const xOffset = 200
         nodeMap.forEach((children, parentId) => {
-                const parentNode = getNode(newNodes, parentId) as positionNode
+                const parentNode = getNode(newNodes, parentId) as PositionNode
                 let x = parentNode.position.x - (xOffset * (children.length)) / 2;
 
                 for (const childId of children) {
-                    const node = getNode(newNodes, childId) as positionNode
+                    const node = getNode(newNodes, childId) as PositionNode
                     node.position = {x, y: parentNode.position.y + 80}
                     x += xOffset
                 }
@@ -110,14 +105,13 @@ export default function NodeGraph({openingPositions, onNodeSelection}) {
         }
     }, [openingPositions, reactFlowInstance]);
 
-    function generatePositionNodes(openingPositions: {
-        id: number,
-        fen: string,
-        nextPositions: Map<number, number>
-    }[]) {
+    function generatePositionNodes(openingPositions: PathNode[]) {
         const nodeList = []
         let yaxis = 0;
         for (const openingPosition of openingPositions) {
+            if (!openingPosition.san){      //Starting position will have neither a san nor a graph node.
+                continue
+            }
             yaxis += 80
             const id = openingPosition.id.toString();
             const position = {x: 0, y: yaxis};
@@ -128,7 +122,7 @@ export default function NodeGraph({openingPositions, onNodeSelection}) {
         return nodeList
     }
 
-    function generateEdges(nodes: positionNode[]) {
+    function generateEdges(nodes: PositionNode[]) {
         const edgeList = []
         let edgeIdCounter = 0
         for (const node of nodes) {
@@ -145,7 +139,7 @@ export default function NodeGraph({openingPositions, onNodeSelection}) {
         return edgeList
     }
 
-    function getNode(node_list: positionNode[], target: number | string) {
+    function getNode(node_list: PositionNode[], target: number | string) {
         for (const node of node_list) {
             if (node.id == target) {
                 return node;
@@ -154,7 +148,7 @@ export default function NodeGraph({openingPositions, onNodeSelection}) {
     }
 
     return (
-        <ReactFlow nodes={nodes} edges={edges} onEdgesChange={onEdgesChange} onNodesChange={onNodesChange} onInit={(instance) => setReactFlowInstance(instance)}>
+        <ReactFlow<PositionNode, Edge> nodes={nodes} edges={edges} onEdgesChange={onEdgesChange} onNodesChange={onNodesChange} onInit={(instance) => setReactFlowInstance(instance)}>
             <Background/>
             <Controls/>
         </ReactFlow>
