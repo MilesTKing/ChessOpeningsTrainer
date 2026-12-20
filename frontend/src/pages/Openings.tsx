@@ -1,4 +1,4 @@
-import {Chessboard} from 'react-chessboard';
+import {Chessboard, ChessboardOptions, PieceDropHandlerArgs} from 'react-chessboard';
 import Header from '../components/nav/Header.tsx'
 import Analysis from '../components/gameboard/Analysis.tsx'
 import pageStyles from './Page.module.css'
@@ -6,51 +6,21 @@ import styles from './Openings.module.css'
 import {Chess} from 'chess.js'
 import {useState} from 'react'
 
-type nextPositions = Map<string,PathNode>
-
-interface PathNode {
-    fen: string;
-    id: number;
-    san: string;
-    nextPositions: nextPositions;
-}
-
-interface PathMessage {
-    "name": string
-    "positions": SerializedPathNode[]
-}
-
-interface SerializedPathNode {
-    fen: string;
-    id: number;
-    nextPositions: SerializedPathNodeMove[]
-}
-
-interface SerializedPathNodeMove {
-    id: number;
-    move: string;
-}
-
-type onDropEvent = {
-    piece: { isSparePiece: boolean, pieceType: string, position: string };
-    sourceSquare: string;
-    targetSquare: string;
-}
-
 function Openings() {
     const logicBoard = new Chess()
     const [boardPosition, setBoardPosition] = useState(logicBoard.fen())
     const [nextNodeId, setNextNodeId] = useState(0)
-    const [activePosition, setActivePosition] = useState({
+    const [activePosition, setActivePosition] = useState<PathNode>({
         id: -1,
         fen: logicBoard.fen(),
+        san: undefined,
         nextPositions: new Map<string, PathNode>()
     })
     const [positionMap, setPositionMap] = useState<Map<number, PathNode>>(new Map([[nextNodeId, activePosition]]))
-    const [positionsArray, setPositionsArray] = useState(new Array())
+    const [positionsArray, setPositionsArray] = useState<PathNode[]>([])
     logicBoard.load(boardPosition)
 
-    const graphicChessboardOptions = {
+    const graphicChessboardOptions: ChessboardOptions = {
         position: boardPosition,
         allowDrawingArrows: true,
         clearArrowsOnClick: true,
@@ -64,17 +34,19 @@ function Openings() {
         }
     };
 
-    function addNextMove(e: onDropEvent) {
+    function addNextMove(e: PieceDropHandlerArgs) {
         try {
-            const currentPositionFen = logicBoard.fen
+            if (!e.targetSquare){
+                return false
+            }
             const move = logicBoard.move({from: e.sourceSquare, to: e.targetSquare});
             const fen = logicBoard.fen()
-            const existingPosition = positionsArray.find((position) => position.fen === fen);
+            const existingPosition: PathNode | undefined= positionsArray.find((position: PathNode) => position.fen === fen);
             if (existingPosition) {
                 setActivePosition(existingPosition)
                 setBoardPosition(existingPosition.fen)
                 console.log('existing position found')
-                return
+                return false
             }
             setBoardPosition(logicBoard.fen())
             const movePosition: PathNode = {id: nextNodeId, san: move.san,  fen: logicBoard.fen(), nextPositions: new Map()}
@@ -83,9 +55,11 @@ function Openings() {
             setPositionsArray(positionsArray.concat([movePosition]))
             setNextNodeId(nextNodeId+1)
             setActivePosition(movePosition)
+            return true
 
         } catch (e) {
             console.error('move error');
+            return false
         }
     }
 
