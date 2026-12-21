@@ -19,6 +19,10 @@ const router = createBrowserRouter([
     {
         path: 'openings',
         element: <Openings/>,
+    },
+    {
+        path: 'settings',
+        element: <App/>
     }
     ]
 )

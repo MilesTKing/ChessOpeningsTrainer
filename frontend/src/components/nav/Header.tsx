@@ -6,7 +6,8 @@ import {useState, useContext} from "react";
 import account from '../../assets/account.png'
 export default function Header(){
     const [authModalOpen, setAuthModalOpen] = useState(false)
-    const {user} = useContext(AuthContext)
+    const [dropDownOpen, setDropDown] = useState(false)
+    const {user, logout} = useContext(AuthContext)
     return (
         <div className={styles.header}>
             <Link to='/' className={styles.headerItem}><h1>ChadTraining.org</h1></Link>
@@ -19,8 +20,14 @@ export default function Header(){
                 <AuthModal onClose={() => setAuthModalOpen(false)} />
             )}
             {user && (
-                <button className={[styles.accountButton, styles.navButton].join(' ')}>
+                <button className={[styles.accountButton, styles.navButton].join(' ')} onClick={()=>setDropDown(!dropDownOpen)}>
                     <img src={account} alt={'User account icon'}></img>
+                    {dropDownOpen && (
+                        <div className={styles.dropDownContainer}>
+                        <Link to='/settings' className={styles.dropDownItem}>Settings</Link>
+                        <button className={styles.dropDownItem} onClick={()=>{logout()}}>Logout</button>
+                    </div>)}
+
                 </button>
             )}
         </div>
