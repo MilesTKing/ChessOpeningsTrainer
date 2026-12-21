@@ -1,11 +1,11 @@
 import styles from './AuthModal.module.css'
-import {useState} from 'react'
+import {useState, useContext} from 'react'
 import {getCookie} from '../../utils/cookies.ts'
-
+import {AuthContext} from "./UserAuthentication.tsx";
 export default function AuthModal({onClose}: { onClose: () => void }) {
     const [isLogin, setIsLogin] = useState(true)
-
-    async function loginUser(e: React.SubmitEvent) {
+    const {setCurrentUser} = useContext(AuthContext)
+    async function login(e: React.SubmitEvent) {
         e.preventDefault()
         const formData = new FormData(e.target)
         const login_URL = import.meta.env.VITE_OPENINGS_API_BASE_URL + import.meta.env.VITE_OPENINGS_API_LOGIN
@@ -19,10 +19,15 @@ export default function AuthModal({onClose}: { onClose: () => void }) {
             credentials: 'include',
         })
         if (response.ok) {
+            const email = formData.get('email')
+            if (typeof email !== 'string' || email === '') {
+                throw new Error('Account error. Please tell the developer they are fat and need to fix this.')
+            }
+            setCurrentUser(email)
             onClose()
         }
     }
-    async function registerUser(e: React.SubmitEvent) {
+    async function register(e: React.SubmitEvent) {
         e.preventDefault()
         const formData = new FormData(e.target)
         const register_URL = import.meta.env.VITE_OPENINGS_API_BASE_URL + import.meta.env.VITE_OPENINGS_API_REGISTER
@@ -59,7 +64,7 @@ export default function AuthModal({onClose}: { onClose: () => void }) {
 
                     </div>
                 </div>
-                    <form className={styles.authForm} onSubmit={isLogin ? loginUser : registerUser}>
+                    <form className={styles.authForm} onSubmit={isLogin ? login : register}>
                         <div className={styles.authInfo}>
                             <label htmlFor="email">Email</label>
                             <input name={'email'} type={'email'}></input>

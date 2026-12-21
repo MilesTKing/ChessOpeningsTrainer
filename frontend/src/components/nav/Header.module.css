@@ -1,7 +1,7 @@
 .header{
     display: flex;
     flex-direction: row;
-    height: 8vh;
+    height: 5rem;
     align-items: center;
     justify-content: center;
     background-color: var(--palette_dark_brown);
@@ -10,16 +10,26 @@
     flex: auto;
     margin: 0 1rem 0 1rem;
     text-decoration: none;
+    max-height: 100%;
+    img{
+        max-height: 5rem;
+    }
+}
+.accountButton{
+    flex: 0 1 auto;
+    text-decoration: none;
+    max-height: 100%;
+    img{
+        max-height: 4rem;
+    }
 }
 .headerItem:visited{
     color: inherit
 }
 .navButton{
-    padding: 1rem;
+    padding: .5rem;
     border-radius: 10%;
     background-color: var(--palette_dark_blue);
-}
-.navButton{
     font-weight: bold;
-    font-size: 1.2rem;
+    font-size: 2rem;
 }

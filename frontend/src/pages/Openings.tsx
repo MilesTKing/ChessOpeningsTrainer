@@ -74,14 +74,15 @@ function Openings() {
         }
     }
 
-    return <div className={pageStyles.page}>
-        <Header></Header>
-        <section className={styles.gameBoard}>
-            <Chessboard options={graphicChessboardOptions}/>
-            <Analysis onPositionSelection={positionSelectionHandler} openingPositions={positionsArray}/>
-        </section>
-    </div>
-
+    return (
+        <div className={pageStyles.page}>
+            <Header></Header>
+            <section className={styles.gameBoard}>
+                <Chessboard options={graphicChessboardOptions}/>
+                <Analysis onPositionSelection={positionSelectionHandler} openingPositions={positionsArray}/>
+            </section>
+        </div>
+    )
 }
 
 export default Openings

@@ -2,10 +2,10 @@ import { StrictMode} from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/base.css'
 import { createBrowserRouter, RouterProvider } from "react-router";
-import {getCookie} from './utils/cookies.ts'
 import App from './App.tsx'
 import Training from './pages/Training.tsx'
 import Openings from './pages/Openings.tsx'
+import UserAuthentication from "./components/auth/UserAuthentication.tsx";
 import 'normalize.css'
 const router = createBrowserRouter([
     {
@@ -28,10 +28,13 @@ async function bootstrap() {
             credentials: "include"
     }
     )
+
     createRoot(document.getElementById('root')!).render(
         <StrictMode>
-            <RouterProvider router={router}></RouterProvider>
+            <UserAuthentication>
 
+            <RouterProvider router={router}></RouterProvider>
+            </UserAuthentication>
         </StrictMode>,
     )
 }
