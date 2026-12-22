@@ -1,0 +1,4 @@
+If pushed to production:
+    Backend:
+        1. Ensure that the session DB table is cleared of expired sessions every so often.
+        2. Double check the permissions of users. As of now they seem to be able to edit a lot of things they shouldn't be able to.
