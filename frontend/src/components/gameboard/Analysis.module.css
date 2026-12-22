@@ -42,9 +42,13 @@
     display:flex;
     align-content: end;
     flex: 0 1 auto;
+    width: 10%;
     background-color: var(--palette_dark_blue);
     border: none;
     font-size: 2rem
+}
+.footerItem:hover{
+    cursor: pointer;
 }
 .footerImage{
     flex: 0 1 auto;

@@ -79,15 +79,15 @@ export default function Analysis({onPositionSelection, openingPositions}: {
             </div>
             {setAnalysisBody()}
             <div className={styles.footer}>
-                <button className={styles.footerItem}>
-                    <img className={styles.footerImage} src={save} alt={'Save button'} onClick={() => {
-                        const openingName = prompt("What's the name of the opening?")
-                        if (!openingName) {
-                            return
-                        }
-                        saveOpeningPath(openingName, openingPositions).then((value) => validateSave(value), () => alert('upload failed'))
+                <button className={styles.footerItem} onClick={() => {
+                    const openingName = prompt("What's the name of the opening?")
+                    if (!openingName) {
+                        return
                     }
-                    }/>
+                    saveOpeningPath(openingName, openingPositions).then((value) => validateSave(value), () => alert('upload failed'))
+                }
+                }>
+                    <img className={styles.footerImage} src={save} alt={'Save button'}/>
                     Save
                 </button>
             </div>
