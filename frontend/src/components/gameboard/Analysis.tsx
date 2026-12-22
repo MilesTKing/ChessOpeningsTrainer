@@ -37,7 +37,10 @@ export default function Analysis({onPositionSelection, openingPositions}: {
         const openings_api_url = import.meta.env.VITE_API_BASE_URL + import.meta.env.VITE_API_OPENINGS
         const pathMessage = JSON.stringify(nodePath)
         const csrf = getCookie('csrftoken')
-
+        if (!user){
+            alert('You must be logged in to save.')
+            return false
+        }
         const response = await fetch(openings_api_url, {
             method: "POST",
             body: pathMessage,
