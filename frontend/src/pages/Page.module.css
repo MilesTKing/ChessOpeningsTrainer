@@ -1,5 +1,4 @@
 /* Source of palette variables*/
 .page{
-    composes: palette from '../styles/base.css';
     background-color: var(--palette_dark_brown);
 }

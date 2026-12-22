@@ -26,7 +26,6 @@
     opacity: 0.8;
 }
 .analysisBody{
-    composes: palette from '../../styles/base.css';
     flex: 2 1 70vh;
     background-color: var(--palette_blue_gray);
 }
