@@ -58,7 +58,7 @@ def openings(request, opening_name = None):
         body= json.loads(request.body)
         name = body.get('name').lower()
         positions = body.get('positions')
-        if Openings.objects.filter(name=name).exists():
+        if Openings.objects.filter(user= request.user, name=name).exists():
             return HttpResponse('Opening name already taken', status=409)
         opening = Openings(name=name, positions=positions, user = request.user)
         opening.save()
@@ -74,3 +74,4 @@ def openings(request, opening_name = None):
         for opening in all_openings:
             openings_message[opening.name] = opening.positions
         return JsonResponse(openings_message, safe = True)
+    return None
