@@ -9,7 +9,7 @@ interface PathNode {
 
 interface PathMessage {
     "name": string
-    "positions": SerializedPathNode[]
+    "positions": string //'pos':SerializedPathNode[] if I flatten the openings to save
 }
 
 interface SerializedPathNode {
