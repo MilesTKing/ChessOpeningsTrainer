@@ -1,16 +1,16 @@
-import {useContext, useState} from 'react'
+import React, {SetStateAction, useContext, useState} from 'react'
 import styles from './Analysis.module.css'
 import NodeGraph from './NodeGraph.tsx'
 import save from '../../assets/save.png'
-import {AuthContext} from "../auth/UserAuthentication.tsx";
-import {getCookie} from '../../utils/cookies.ts'
+import customize_openings from '../../assets/customize_opening.png'
 
-export default function Analysis({onPositionSelection, openingPositions}: {
+export default function Analysis({onPositionSelection, openingPositions, setOpeningPositions, saveOpeningPath}: {
     onPositionSelection: PositionSelectionHandler,
-    openingPositions: PathNode[]
+    openingPositions: PathNode[],
+    setOpeningPosition:  React.Dispatch<React.SetStateAction<Map<number, PathNode>>>,
+    saveOpeningPath: (pathName:string,openingPath: PathNode[])=>Promise<boolean>
 }) {
     const [analysisDisplay, setAnalysisDisplay] = useState('nodes')
-    const {user} = useContext(AuthContext)
 
     function handleNavBarSelection(navSelection: string) {
         setAnalysisDisplay(navSelection)
@@ -29,39 +29,6 @@ export default function Analysis({onPositionSelection, openingPositions}: {
             case 'settings':
                 return (<div className={styles.analysisBody}>{`${analysisDisplay} + flip orientation on move`}</div>)
         }
-    }
-
-    async function saveOpeningPath(pathName: string, openingPath: PathNode[]) {
-        const nodeList = JSON.stringify(openingPath)
-        const nodePath: PathMessage = {"name": pathName, "positions": nodeList}
-        const openings_api_url = import.meta.env.VITE_API_BASE_URL + import.meta.env.VITE_API_OPENINGS
-        const pathMessage = JSON.stringify(nodePath)
-        const csrf = getCookie('csrftoken')
-        if (!user){
-            alert('You must be logged in to save.')
-            return false
-        }
-        const response = await fetch(openings_api_url, {
-            method: "POST",
-            body: pathMessage,
-            headers: {
-                "Content-Type": "application/json",
-                "X-CSRFToken": csrf || "",
-            },
-            credentials: "include"
-        });
-
-        if (!response.ok) {
-            console.log("Api upload failed.")
-            return false
-        }
-        const json = await response.json()
-        if (!json) {
-            console.log("Json response error.")
-            return false
-        }
-        console.log(json)
-        return true
     }
 
     function validateSave(saveStatus: boolean) {
@@ -92,6 +59,12 @@ export default function Analysis({onPositionSelection, openingPositions}: {
                 }>
                     <img className={styles.footerImage} src={save} alt={'Save button'}/>
                     Save
+                </button>
+                <button className={styles.footerItem} onClick={() => {
+
+                }}>
+                    <img className={styles.footerImage} src={customize_openings} alt={'Save button'}/>
+                    Edit Opening
                 </button>
             </div>
         </div>

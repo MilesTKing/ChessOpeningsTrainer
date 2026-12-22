@@ -4,7 +4,10 @@ import Analysis from '../components/gameboard/Analysis.tsx'
 import pageStyles from './Page.module.css'
 import styles from './Openings.module.css'
 import {Chess} from 'chess.js'
-import {useState} from 'react'
+import {useContext, useState} from 'react'
+import {getCookie} from "../utils/cookies.ts";
+import {AuthContext} from "../components/auth/UserAuthentication.tsx";
+
 
 function Openings() {
     const logicBoard = new Chess()
@@ -18,6 +21,7 @@ function Openings() {
     })
     const [positionMap, setPositionMap] = useState<Map<number, PathNode>>(new Map([[nextNodeId, activePosition]]))
     const [positionsArray, setPositionsArray] = useState<PathNode[]>([])
+    const {user} = useContext(AuthContext)
     logicBoard.load(boardPosition)
 
     const graphicChessboardOptions: ChessboardOptions = {
@@ -73,13 +77,45 @@ function Openings() {
             throw new Error("No position matches given id.")
         }
     }
+    async function saveOpeningPath(pathName: string, openingPath: PathNode[]) {
+        const nodeList = JSON.stringify(openingPath)
+        const nodePath: PathMessage = {"name": pathName, "positions": nodeList}
+        const openings_api_url = import.meta.env.VITE_API_BASE_URL + import.meta.env.VITE_API_OPENINGS
+        const pathMessage = JSON.stringify(nodePath)
+        const csrf = getCookie('csrftoken')
+        if (!user){
+            alert('You must be logged in to save.')
+            return false
+        }
+        const response = await fetch(openings_api_url, {
+            method: "POST",
+            body: pathMessage,
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrf || "",
+            },
+            credentials: "include"
+        });
+
+        if (!response.ok) {
+            console.log("Api upload failed.")
+            return false
+        }
+        const json = await response.json()
+        if (!json) {
+            console.log("Json response error.")
+            return false
+        }
+        console.log(json)
+        return true
+    }
 
     return (
         <div className={pageStyles.page}>
             <Header></Header>
             <section className={styles.gameBoard}>
                 <Chessboard options={graphicChessboardOptions}/>
-                <Analysis onPositionSelection={positionSelectionHandler} openingPositions={positionsArray}/>
+                <Analysis onPositionSelection={positionSelectionHandler} openingPositions={positionsArray} setOpeningPosition={setPositionMap} saveOpeningPath={saveOpeningPath}/>
             </section>
         </div>
     )
