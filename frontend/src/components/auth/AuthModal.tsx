@@ -8,7 +8,7 @@ export default function AuthModal({onClose}: { onClose: () => void }) {
     async function login(e: React.SubmitEvent) {
         e.preventDefault()
         const formData = new FormData(e.target)
-        const login_URL = import.meta.env.VITE_OPENINGS_API_BASE_URL + import.meta.env.VITE_OPENINGS_API_LOGIN
+        const login_URL = import.meta.env.VITE_API_BASE_URL + import.meta.env.VITE_API_LOGIN
         const csrftoken = getCookie('csrftoken')
         const response = await fetch(login_URL, {
             method: 'POST',
@@ -30,7 +30,7 @@ export default function AuthModal({onClose}: { onClose: () => void }) {
     async function register(e: React.SubmitEvent) {
         e.preventDefault()
         const formData = new FormData(e.target)
-        const register_URL = import.meta.env.VITE_OPENINGS_API_BASE_URL + import.meta.env.VITE_OPENINGS_API_REGISTER
+        const register_URL = import.meta.env.VITE_API_BASE_URL + import.meta.env.VITE_API_REGISTER
         const csrftoken = getCookie('csrftoken')
 
         const response = await fetch(register_URL, {
