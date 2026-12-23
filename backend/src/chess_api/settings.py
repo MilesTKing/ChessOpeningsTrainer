@@ -12,7 +12,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 import os
 from dotenv import load_dotenv
-load_dotenv('../config/.env')
+load_dotenv('../.env')
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 from django.conf.global_settings import CSRF_TRUSTED_ORIGINS
 
